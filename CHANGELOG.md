@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-11-05
+### Changed
+- Build: Lombok is resolved in version 1.18.48 (was 1.18.46).
+- Build: Gradle plugin `org.scm-manager.smp` updated to 0.20.0 (was 0.18.0), the last release which still runs on JDK 17 / Gradle 7.3 — 0.21.x is compiled for JDK 25.
+- Build: the `@scm-manager/ui-*` packages now match the targeted core version 3.9.0 (were 3.0.0); `@scm-manager/plugin-scripts` ^1.6.1, `@scm-manager/prettier-config` ^2.12.0 and `@scm-manager/eslint-config` ^2.18.2 updated. The `postinstall` of plugin-scripts aligned the remaining shared dependencies with core 3.9.0 (among others `jest` ^26.6.3 and `@types/jest` ^26.0.24 instead of 24, `react-hook-form`, `react-query`, `classnames`, new `@scm-manager/ui-core`) and reformatted `package.json` with two space indentation.
+
+### Fixed
+- Build: the version in `package.json` matches `gradle.properties` (1.0.3) again, so the `validate` check of `./gradlew build` passes.
+
 ## [1.0.2] - 2026-08-17
 ### Security
 - **Signature verification of the id token** (OIDC Core 3.1.3.7): the signature is checked against the JSON Web Key Set of the identity provider (`RS`/`PS`/`ES` families) or against the client secret (`HS` family), together with `iss`, `aud`/`azp`, `exp`/`nbf`/`iat` (60 s clock skew) and the nonce of the login. An id token which is present but invalid aborts the login. `alg: none` and unknown algorithms are rejected, and the algorithm determines the accepted key type, which rules out algorithm confusion; a `crit` header is rejected as well. New classes `TokenVerifier`, `Jws`, `JwsAlgorithm`, `JwksClient`, `JwksProvider`, `JsonWebKeys` — implemented with the crypto primitives of the JDK, so the plugin still has no runtime dependencies of its own.

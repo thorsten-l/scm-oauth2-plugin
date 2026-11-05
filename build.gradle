@@ -15,7 +15,7 @@
  */
 
 plugins {
-  id 'org.scm-manager.smp' version '0.18.0'
+  id 'org.scm-manager.smp' version '0.20.0'
 }
 
 repositories {
@@ -28,7 +28,7 @@ configurations.all {
     // running on a newer jvm (NetBeans ships its own jdk) cannot process the
     // annotations with it and mark every generated getter as an error.
     if (details.requested.group == 'org.projectlombok' && details.requested.name == 'lombok') {
-      details.useVersion '1.18.46'
+      details.useVersion '1.18.48'
       details.because 'the pinned version does not support current jdks'
     }
   }
