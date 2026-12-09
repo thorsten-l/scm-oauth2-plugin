@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-09
+### Added
+- Plugin logo `src/main/webapp/images/OpenID-logo.png`, referenced as `avatarUrl` in `build.gradle` for the plugin center (contributed by René Pfeuffer, PR #2).
+- Local test environment with a Dex OIDC provider: `docker-compose.yml` and `dex.yaml` (test users `trillian@hog.org` and `dent@hog.org`, password `secret`), described in the new README section "Running with an OIDC provider using Docker" and its German counterpart (contributed by René Pfeuffer, PR #2).
+
+### Changed
+- Version 1.0.4: 1.0.3 is already taken by the plugin center release of PR #2 (2026-09-14), which differs from 1.0.3 of this repository.
+- Configuration form: the disabled state of the manual endpoint fields (`authorizationUrl`, `tokenUrl`, `userinfoUrl`, `endSessionUrl`, `jwksUrl`) is inverted, they are now only editable when a discovery url is set (contributed by René Pfeuffer, PR #1 / #2).
+
+### Fixed
+- README: the Dex test user is `dent@hog.org` as defined in `dex.yaml` (was documented as `dent@example.com`); German wording of the Dex section; `dex.yaml`, `docker-compose.yml` and `src/main/webapp/` added to the directory structure of both READMEs.
+
 ## [1.0.3] - 2026-11-05
 ### Changed
 - Build: Lombok is resolved in version 1.18.48 (was 1.18.46).

@@ -449,7 +449,7 @@ Docker-Installation vorausgesetzt, wird der Provider mit diesem Befehl gestartet
 docker compose up
 ```
 
-Hiermit wird ein kleiner Dex Provider. Es sind zwei Konten eingerichtet: `trillian@hog.org` and `dent@example.com`, beide mit dem Passwort `secret`.
+Hiermit wird ein kleiner Dex-Provider gestartet. Es sind zwei Konten eingerichtet: `trillian@hog.org` und `dent@hog.org`, beide mit dem Passwort `secret`.
 Über die `dex.yaml` können leicht weitere Konten erstellt werden. Hashes für andere Passwörter können mit dem folgenden
 Befehl erzeugt werden:
 
@@ -495,7 +495,8 @@ Ein kurzer Blick auf die Dateien und Verzeichnisse eines SCM-Manager-Projekts.
     |   ├── main/
     |   |   ├── java/
     |   |   ├── js/
-    |   |   └── resources/
+    |   |   ├── resources/
+    |   |   └── webapp/
     |   └── test/
     |       ├── java/
     |       └── resources/
@@ -503,6 +504,8 @@ Ein kurzer Blick auf die Dateien und Verzeichnisse eines SCM-Manager-Projekts.
     ├── .gitignore
     ├── build.gradle
     ├── CHANGELOG.md
+    ├── dex.yaml
+    ├── docker-compose.yml
     ├── gradle.properties
     ├── gradlew
     ├── LICENSE.txt

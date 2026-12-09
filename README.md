@@ -438,8 +438,8 @@ simply run
 docker compose up
 ```
 
-This will start a small Dex provider with two users: `trillian@hog.org` and `dent@example.com`, both with the password `secret`.
-You can simply add mor user accounts by editing the `dex.yaml` file. You can generate hashes for other passwords with this command:
+This will start a small Dex provider with two users: `trillian@hog.org` and `dent@hog.org`, both with the password `secret`.
+You can simply add more user accounts by editing the `dex.yaml` file. You can generate hashes for other passwords with this command:
 
 ```shell
 docker run --rm httpd:alpine htpasswd -C 10 -bnB "" "other-password" | tr -d ':\n'
@@ -483,7 +483,8 @@ A quick look at the files and directories you'll see in an SCM-Manager project.
     |   ├── main/
     |   |   ├── java/
     |   |   ├── js/
-    |   |   └── resources/
+    |   |   ├── resources/
+    |   |   └── webapp/
     |   └── test/
     |       ├── java/
     |       └── resources/
@@ -491,6 +492,8 @@ A quick look at the files and directories you'll see in an SCM-Manager project.
     ├── .gitignore
     ├── build.gradle
     ├── CHANGELOG.md
+    ├── dex.yaml
+    ├── docker-compose.yml
     ├── gradle.properties
     ├── gradlew
     ├── LICENSE.txt
